@@ -1,6 +1,6 @@
 package {
     name = "workflow_yaml"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0941 K 工作流语义模型 (开发与运维 / 持续集成)"
