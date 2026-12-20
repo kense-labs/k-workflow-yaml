@@ -4,68 +4,68 @@ import std;
 import .val;
 
 // Step types
-let STEP_RUN: i32                      = 0;
-let STEP_USES_DOCKER_URL: i32          = 1;
-let STEP_USES_ACTION_LOCAL: i32        = 2;
-let STEP_USES_ACTION_REMOTE: i32       = 3;
-let STEP_REUSABLE_WORKFLOW_LOCAL: i32  = 4;
+let STEP_RUN:                      i32 = 0;
+let STEP_USES_DOCKER_URL:          i32 = 1;
+let STEP_USES_ACTION_LOCAL:        i32 = 2;
+let STEP_USES_ACTION_REMOTE:       i32 = 3;
+let STEP_REUSABLE_WORKFLOW_LOCAL:  i32 = 4;
 let STEP_REUSABLE_WORKFLOW_REMOTE: i32 = 5;
-let STEP_INVALID: i32                  = 6;
+let STEP_INVALID:                  i32 = 6;
 
 // Job types
-let JOB_DEFAULT: i32                   = 0;
-let JOB_REUSABLE_LOCAL: i32            = 1;
-let JOB_REUSABLE_REMOTE: i32           = 2;
-let JOB_INVALID: i32                   = 3;
+let JOB_DEFAULT:         i32 = 0;
+let JOB_REUSABLE_LOCAL:  i32 = 1;
+let JOB_REUSABLE_REMOTE: i32 = 2;
+let JOB_INVALID:         i32 = 3;
 
 // Action runs.using
-let USING_INVALID: i32   = 0;
-let USING_NODE12: i32    = 1;
-let USING_NODE16: i32    = 2;
-let USING_NODE20: i32    = 3;
-let USING_NODE24: i32    = 4;
-let USING_DOCKER: i32    = 5;
+let USING_INVALID:   i32 = 0;
+let USING_NODE12:    i32 = 1;
+let USING_NODE16:    i32 = 2;
+let USING_NODE20:    i32 = 3;
+let USING_NODE24:    i32 = 4;
+let USING_DOCKER:    i32 = 5;
 let USING_COMPOSITE: i32 = 6;
 
 struct RunDefaults {
-    shell: val::Str = val::Str { .. },
+    shell:       val::Str = val::Str { .. },
     working_dir: val::Str = val::Str { .. },
 }
 
 struct Step {
-    id: val::Str = val::Str { .. },
-    name: val::Str = val::Str { .. },
-    uses: val::Str = val::Str { .. },
-    run: val::Str = val::Str { .. },
-    working_dir: val::Str = val::Str { .. },
-    shell: val::Str = val::Str { .. },
-    workflow_shell: val::Str = val::Str { .. },
-    raw_if: i64 = -1,
-    raw_env: i64 = -1,
-    raw_with: i64 = -1,
-    raw_continue_on_error: i64 = -1,
-    timeout_minutes: val::Str = val::Str { .. },
+    id:                    val::Str = val::Str { .. },
+    name:                  val::Str = val::Str { .. },
+    uses:                  val::Str = val::Str { .. },
+    run:                   val::Str = val::Str { .. },
+    working_dir:           val::Str = val::Str { .. },
+    shell:                 val::Str = val::Str { .. },
+    workflow_shell:        val::Str = val::Str { .. },
+    raw_if:                i64      = -1,
+    raw_env:               i64      = -1,
+    raw_with:              i64      = -1,
+    raw_continue_on_error: i64      = -1,
+    timeout_minutes:       val::Str = val::Str { .. },
 }
 
 struct Job {
-    wf_id: i64 = -1,
-    job_id: val::Str = val::Str { .. },
-    name: val::Str = val::Str { .. },
-    raw_needs: i64 = -1,
-    raw_runs_on: i64 = -1,
-    raw_env: i64 = -1,
-    raw_if: i64 = -1,
-    raw_container: i64 = -1,
-    raw_services: i64 = -1,
-    raw_strategy: i64 = -1,
-    raw_outputs: i64 = -1,
-    raw_with: i64 = -1,
-    raw_secrets: i64 = -1,
-    uses: val::Str = val::Str { .. },
-    timeout_minutes: val::Str = val::Str { .. },
-    defaults: RunDefaults = RunDefaults { .. },
-    step_start: i64 = 0,
-    step_count: i64 = 0,
+    wf_id:           i64         = -1,
+    job_id:          val::Str    = val::Str { .. },
+    name:            val::Str    = val::Str { .. },
+    raw_needs:       i64         = -1,
+    raw_runs_on:     i64         = -1,
+    raw_env:         i64         = -1,
+    raw_if:          i64         = -1,
+    raw_container:   i64         = -1,
+    raw_services:    i64         = -1,
+    raw_strategy:    i64         = -1,
+    raw_outputs:     i64         = -1,
+    raw_with:        i64         = -1,
+    raw_secrets:     i64         = -1,
+    uses:            val::Str    = val::Str { .. },
+    timeout_minutes: val::Str    = val::Str { .. },
+    defaults:        RunDefaults = RunDefaults { .. },
+    step_start:      i64         = 0,
+    step_count:      i64         = 0,
     // Runtime mutable job result ("", "success", "failure", "skipped", "cancelled")
     result: val::Str = val::Str { .. },
     // Evaluated job outputs ValId (KIND_OBJ)
@@ -73,44 +73,44 @@ struct Job {
 }
 
 struct Workflow {
-    file: val::Str = val::Str { .. },
-    full_path: val::Str = val::Str { .. },
-    name: val::Str = val::Str { .. },
-    raw_root: i64 = -1,
-    raw_on: i64 = -1,
-    raw_env: i64 = -1,
-    defaults: RunDefaults = RunDefaults { .. },
-    job_start: i64 = 0,
-    job_count: i64 = 0,
+    file:      val::Str    = val::Str { .. },
+    full_path: val::Str    = val::Str { .. },
+    name:      val::Str    = val::Str { .. },
+    raw_root:  i64         = -1,
+    raw_on:    i64         = -1,
+    raw_env:   i64         = -1,
+    defaults:  RunDefaults = RunDefaults { .. },
+    job_start: i64         = 0,
+    job_count: i64         = 0,
 }
 
 struct Action {
-    name: val::Str = val::Str { .. },
-    description: val::Str = val::Str { .. },
-    using_kind: i32 = 0,
-    using_str: val::Str = val::Str { .. },
-    raw_inputs: i64 = -1,
-    raw_outputs: i64 = -1,
-    raw_env: i64 = -1,
-    main_entry: val::Str = val::Str { .. },
-    pre_entry: val::Str = val::Str { .. },
-    pre_if: val::Str = val::Str { .. },
-    post_entry: val::Str = val::Str { .. },
-    post_if: val::Str = val::Str { .. },
-    image: val::Str = val::Str { .. },
-    pre_entrypoint: val::Str = val::Str { .. },
-    entrypoint: val::Str = val::Str { .. },
+    name:            val::Str = val::Str { .. },
+    description:     val::Str = val::Str { .. },
+    using_kind:      i32      = 0,
+    using_str:       val::Str = val::Str { .. },
+    raw_inputs:      i64      = -1,
+    raw_outputs:     i64      = -1,
+    raw_env:         i64      = -1,
+    main_entry:      val::Str = val::Str { .. },
+    pre_entry:       val::Str = val::Str { .. },
+    pre_if:          val::Str = val::Str { .. },
+    post_entry:      val::Str = val::Str { .. },
+    post_if:         val::Str = val::Str { .. },
+    image:           val::Str = val::Str { .. },
+    pre_entrypoint:  val::Str = val::Str { .. },
+    entrypoint:      val::Str = val::Str { .. },
     post_entrypoint: val::Str = val::Str { .. },
-    raw_args: i64 = -1,
-    step_start: i64 = 0,
-    step_count: i64 = 0,
+    raw_args:        i64      = -1,
+    step_start:      i64      = 0,
+    step_count:      i64      = 0,
 }
 
 root struct Store {
     workflows: Workflow[>..] = [],
-    jobs: Job[>..] = [],
-    steps: Step[>..] = [],
-    actions: Action[>..] = [],
+    jobs:      Job[>..]      = [],
+    steps:     Step[>..]     = [],
+    actions:   Action[>..]   = [],
 }
 
 fn scalar_str(p: val::Pool&, id: i64) -> val::Str {
