@@ -9,7 +9,7 @@ struct Plan {
     needs: i64[32]       = [0; 32],
     steps: i64[32]       = [0; 32],
 }
-fn yaml_diagnostic(status: i64) -> const u8[:] {
+inline fn yaml_diagnostic(status: i64) -> const u8[:] {
     if status == 0 { return "ok"; } if status == 1 { return "invalid workflow"; }
     if status == 2 { return "event mismatch"; } if status == 3 { return "invalid job or dependency"; }
     return "dependency cycle";

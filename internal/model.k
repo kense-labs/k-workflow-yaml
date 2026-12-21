@@ -477,14 +477,14 @@ fn step_shell_command(shell: const u8[:], workflow_shell: const u8[:]) -> u8[>..
     return str(shell);
 }
 
-fn step_display_name(p: const val::Pool&, step: Step) -> const u8[:] {
+inline fn step_display_name(p: const val::Pool&, step: Step) -> const u8[:] {
     if step.name.len > 0 { return val::sget(p, step.name); }
     if step.uses.len > 0 { return val::sget(p, step.uses); }
     if step.run.len > 0 { return val::sget(p, step.run); }
     return val::sget(p, step.id);
 }
 
-fn is_node_using(uk: i32) -> bool {
+inline fn is_node_using(uk: i32) -> bool {
     return uk == USING_NODE12 || uk == USING_NODE16 || uk == USING_NODE20 || uk == USING_NODE24;
 }
 
